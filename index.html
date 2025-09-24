@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Profesyonel Telefon Tamir & Alım-Satım</title>
+<meta name="description" content="Gelişmiş demo site - telefon tamir, bakım, alım-satım.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <div class="brand">
+      <div class="logo">📱</div>
+      <div class="brand-text">
+        <div class="title">Tamir & Alım-Satım</div>
+        <div class="subtitle">Profesyonel servis • Garanti</div>
+      </div>
+    </div>
+
+    <nav class="main-nav" id="mainNav" aria-label="Ana menü">
+      <a href="#home" class="nav-link">Ana Sayfa</a>
+      <a href="#services" class="nav-link">Hizmetler</a>
+      <a href="#products" class="nav-link">Ürünler</a>
+      <a href="#campaign" class="nav-link">Kampanya</a>
+      <a href="#reviews" class="nav-link">Yorumlar</a>
+      <a href="#contact" class="nav-link">İletişim</a>
+    </nav>
+
+    <div class="tools">
+      <div class="search">
+        <input id="globalSearch" placeholder="Ürün veya hizmet ara..." aria-label="Ara">
+      </div>
+      <button id="langBtn" class="btn btn-ghost">EN</button>
+      <button id="themeBtn" class="btn btn-ghost">🌙</button>
+      <button class="btn btn-primary" onclick="openAdmin()">Admin</button>
+      <button id="cartBtn" class="cart-btn" onclick="toggleCartPanel()">🛒 <span id="cartCount">0</span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Mobil menü">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-left">
+        <h1>Hızlı & Güvenilir <span class="accent">Telefon Tamiri</span></h1>
+        <p class="lead">Orijinal / Yüksek kalite parçalar, uzman teknisyenler. Tamir, bakım, alım-satım hizmetleri.</p>
+        <div class="cta">
+          <button class="btn btn-primary" onclick="scrollTo('products')">Mağazayı Gör</button>
+          <button class="btn btn-ghost" onclick="openQuick()">Hızlı Teklif</button>
+          <button class="btn btn-ghost" onclick="openPaymentDemo()">Ödeme (Demo)</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">✔ <strong id="statRep">1524</strong> Tamir</div>
+          <div class="stat">😊 <strong id="statCust">1210</strong> Müşteri</div>
+          <div class="stat">⏱ Aynı Gün Servis</div>
+        </div>
+      </div>
+      <aside class="hero-aside">
+        <div class="card quick-card">
+          <h4>Hızlı Randevu</h4>
+          <input id="quickModel" placeholder="Telefon modeli (örn. iPhone 12)">
+          <select id="quickService"><option>Ekran Değişimi</option><option>Batarya</option><option>Yazılım</option></select>
+          <button class="btn btn-primary" onclick="submitQuick()">Talep Gönder</button>
+          <div class="contact-mini">Hızlı destek: <a href="tel:+905554443322">+90 555 444 33 22</a></div>
+        </div>
+        <div class="card promo-card">
+          <h4>Bu Hafta</h4>
+          <div class="promo">Ekran değişiminde <strong>%20</strong> indirim</div>
+          <button class="btn btn-ghost" onclick="scrollTo('campaign')">Kampanyaya Git</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="services" class="section container">
+    <div class="head"><h2>Hizmetlerimiz</h2><p class="muted">Her marka ve model için tamir, bakım ve veri kurtarma.</p></div>
+    <div class="services-grid" id="servicesGrid">
+      <!-- services injected -->
+    </div>
+  </section>
+
+  <section id="products" class="section container">
+    <div class="head">
+      <div><h2>Ürünler & İkinci El</h2><p class="muted">Test edilmiş, garanti destekli cihazlar.</p></div>
+      <div class="filters">
+        <input id="filterSearch" placeholder="Model, marka ara...">
+        <select id="filterBrand"><option value="">Tümü</option></select>
+        <select id="sortBy"><option value="new">Yeni</option><option value="price-asc">Fiyat ↑</option><option value="price-desc">Fiyat ↓</option></select>
+        <button class="btn btn-ghost" onclick="openAdmin()">Ürün Ekle</button>
+      </div>
+    </div>
+
+    <div id="productsGrid" class="products-grid">
+      <!-- products injected -->
+    </div>
+
+    <div class="pagination">
+      <button id="loadMoreBtn" class="btn btn-primary" onclick="loadMore()">Daha Fazla Yükle</button>
+    </div>
+  </section>
+
+  <section id="campaign" class="section container">
+    <div class="campaign card">
+      <h3>Haftanın Fırsatı</h3>
+      <p class="muted">Ekran değişimlerinde <strong>%20</strong> indirim</p>
+      <div class="countdown" id="countdown">
+        <div><div id="cdDays">0</div><small>Gün</small></div>
+        <div><div id="cdHours">0</div><small>Saat</small></div>
+        <div><div id="cdMins">0</div><small>Dakika</small></div>
+        <div><div id="cdSecs">0</div><small>Saniye</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="section container">
+    <div class="head"><h2>Müşteri Yorumları</h2><p class="muted">Gerçek yorumlar, gerçek puanlar.</p></div>
+    <div id="reviewsWrap" class="testimonials"></div>
+  </section>
+
+  <section id="gallery" class="section container">
+    <h2>Galeri</h2>
+    <div id="galleryGrid" class="gallery-grid"></div>
+  </section>
+
+  <section id="faq" class="section container">
+    <h2>SSS</h2>
+    <div class="faq" id="faqWrap"></div>
+  </section>
+
+  <section id="contact" class="section container">
+    <div class="contact-grid">
+      <div>
+        <h2>İletişim</h2>
+        <form id="contactForm">
+          <input id="cname" placeholder="Adınız" required>
+          <input id="cemail" type="email" placeholder="E-posta" required>
+          <textarea id="cmsg" rows="4" placeholder="Mesaj"></textarea>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-primary" type="submit">Gönder</button>
+            <button class="btn btn-ghost" type="button" onclick="openPaymentDemo()">Ödeme</button>
+          </div>
+        </form>
+      </div>
+      <aside class="contact-card">
+        <h4>Atölye</h4>
+        <p class="muted">Adres: Konya (harita konumu ayrı olarak eklenebilir)</p>
+        <p class="muted">Telefon: <a href="tel:+905554443322">+90 555 444 33 22</a></p>
+        <iframe src="https://maps.google.com/maps?q=konya%20selcuklu&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<!-- Cart panel -->
+<aside id="cartPanel" class="cart-panel" aria-hidden="true"></aside>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()" aria-hidden="true"><img id="lightImage" alt=""></div>
+
+<!-- Modal -->
+<div id="modal" class="modal" aria-hidden="true"><div class="modal-card"><div id="modalContent"></div><div style="margin-top:12px;text-align:right"><button class="btn btn-ghost" onclick="closeModal()">Kapat</button></div></div></div>
+
+<!-- Payment Demo -->
+<div id="paymentDemo" class="modal" aria-hidden="true"><div class="modal-card"><h3>Ödeme (Demo)</h3><p>Toplam: <strong id="demoTotal">0</strong></p><div style="display:flex;gap:8px"><button class="btn btn-primary" onclick="simulateCheckout()">Ödeme Yap</button><button class="btn btn-ghost" onclick="closePaymentDemo()">İptal</button></div></div></div>
+
+<!-- Toast -->
+<div id="toast" class="toast" aria-hidden="true"></div>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="foot-about">
+      <h4>Tamir & Alım-Satım</h4>
+      <p class="muted">Profesyonel servis, güvenilir ticaret.</p>
+    </div>
+    <div class="foot-links">
+      <h5>Linkler</h5>
+      <a href="#products">Ürünler</a>
+      <a href="#services">Hizmetler</a>
+      <a href="#contact">İletişim</a>
+    </div>
+    <div class="foot-socials">
+      <h5>Sosyal</h5>
+      <div class="socials">
+        <a href="#" aria-label="Facebook">📘</a>
+        <a href="#" aria-label="Instagram">📸</a>
+        <a href="https://wa.me/905554443322" aria-label="WhatsApp">💬</a>
+        <a href="#" aria-label="Twitter">🐦</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
